@@ -2,6 +2,7 @@ import { FormEvent, useState } from "react";
 import { Link } from "react-router-dom";
 import ConsentCheckbox from "../components/ConsentCheckbox";
 import { useBotGuard } from "../components/BotGuard";
+import PhoneCodeField, { phoneWithCode } from "../components/PhoneCodeField";
 import Seo from "../components/Seo";
 import TextHero from "../components/TextHero";
 import { masterclass } from "../content/masterclass";
@@ -62,6 +63,11 @@ export default function Masterclass() {
 function MasterclassForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  // Phone and WhatsApp each keep their own country code (default Ghana +233).
+  const [phoneDial, setPhoneDial] = useState("GH");
+  const [phone, setPhone] = useState("");
+  const [whatsappDial, setWhatsappDial] = useState("GH");
+  const [whatsapp, setWhatsapp] = useState("");
   const [industry, setIndustry] = useState("");
   const [role, setRole] = useState("");
   const [experience, setExperience] = useState("");
@@ -85,10 +91,24 @@ function MasterclassForm() {
       setError("Please choose an industry so we can shape the session.");
       return;
     }
+    const phoneFull = phoneWithCode(phoneDial, phone);
+    const whatsappFull = phoneWithCode(whatsappDial, whatsapp);
+    if (!phoneFull) {
+      setStatus("error");
+      setError("Please enter your phone number.");
+      return;
+    }
+    if (!whatsappFull) {
+      setStatus("error");
+      setError("Please enter your WhatsApp number.");
+      return;
+    }
     try {
       await postMasterclassInterest({
         name,
         email,
+        phone: phoneFull,
+        whatsapp: whatsappFull,
         industry,
         role: role || undefined,
         experience: experience || undefined,
@@ -100,6 +120,10 @@ function MasterclassForm() {
       setStatus("success");
       setName("");
       setEmail("");
+      setPhoneDial("GH");
+      setPhone("");
+      setWhatsappDial("GH");
+      setWhatsapp("");
       setIndustry("");
       setRole("");
       setExperience("");
@@ -154,6 +178,28 @@ function MasterclassForm() {
           className={fieldClass}
         />
       </label>
+
+      <PhoneCodeField
+        label="Phone"
+        id="mc-phone"
+        name="mc-phone"
+        dialCode={phoneDial}
+        number={phone}
+        required
+        onDialCodeChange={setPhoneDial}
+        onNumberChange={setPhone}
+      />
+
+      <PhoneCodeField
+        label="WhatsApp"
+        id="mc-whatsapp"
+        name="mc-whatsapp"
+        dialCode={whatsappDial}
+        number={whatsapp}
+        required
+        onDialCodeChange={setWhatsappDial}
+        onNumberChange={setWhatsapp}
+      />
 
       <label className="type-caption mt-5 block font-medium text-navy" htmlFor="mc-industry">
         Industry

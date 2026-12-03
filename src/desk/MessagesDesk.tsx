@@ -16,6 +16,7 @@ type Row = {
   experience?: string;
   reviewed?: boolean;
   phone?: string;
+  whatsapp?: string;
   company?: string;
   country?: string;
   needs?: string[];
@@ -123,6 +124,13 @@ function MessageList({ kind }: { kind: Kind }) {
                   {row.industry || row.experience ? (
                     <span className="mt-1 block truncate text-sm text-slate">
                       {[row.industry, row.experience].filter(Boolean).join(" · ")}
+                    </span>
+                  ) : null}
+                  {row.phone || row.whatsapp ? (
+                    <span className="mt-1 block truncate text-sm text-slate">
+                      {[row.phone ? `Phone ${row.phone}` : "", row.whatsapp ? `WhatsApp ${row.whatsapp}` : ""]
+                        .filter(Boolean)
+                        .join(" · ")}
                     </span>
                   ) : null}
                   {row.message ? (
