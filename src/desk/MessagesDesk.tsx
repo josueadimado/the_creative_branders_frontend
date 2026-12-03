@@ -1,16 +1,19 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ArrowUpRight, ChevronLeft, GraduationCap, Inbox, Mail, Trash2, Users, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, GraduationCap, Inbox, Mail, Sparkles, Trash2, Users, type LucideIcon } from "lucide-react";
 import { deskJson, when } from "./api";
 import { DeskHeading, Notice, recordRow, RecordList, TextInput } from "./ui";
 
-type Kind = "briefs" | "waitlist" | "newsletter" | "academy";
+type Kind = "briefs" | "waitlist" | "newsletter" | "academy" | "masterclass";
 
 type Row = {
   id: number;
   name?: string;
   email: string;
   message?: string;
+  industry?: string;
+  role?: string;
+  experience?: string;
   reviewed?: boolean;
   phone?: string;
   company?: string;
@@ -54,6 +57,12 @@ const copy: Record<Kind, { title: string; path: string; empty: string; icon: Luc
     path: "/academy/",
     empty: "No academy messages yet.",
     icon: GraduationCap,
+  },
+  masterclass: {
+    title: "AI Masterclass",
+    path: "/masterclass/",
+    empty: "No masterclass interest yet.",
+    icon: Sparkles,
   },
 };
 
@@ -111,6 +120,11 @@ function MessageList({ kind }: { kind: Kind }) {
                 <span className="min-w-0">
                   <span className="block font-medium">{label}</span>
                   {row.name ? <span className="mt-0.5 block text-sm text-slate">{row.email}</span> : null}
+                  {row.industry || row.experience ? (
+                    <span className="mt-1 block truncate text-sm text-slate">
+                      {[row.industry, row.experience].filter(Boolean).join(" · ")}
+                    </span>
+                  ) : null}
                   {row.message ? (
                     <span className="mt-1 block truncate text-sm text-slate">{row.message}</span>
                   ) : null}

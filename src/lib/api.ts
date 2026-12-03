@@ -45,6 +45,16 @@ export type AcademyPayload = {
   consent: boolean;
 };
 
+export type MasterclassPayload = {
+  name: string;
+  email: string;
+  industry: string;
+  role?: string;
+  experience?: string;
+  message?: string;
+  consent: boolean;
+};
+
 type ApiErrorBody = {
   detail?: string;
   already_on_list?: boolean;
@@ -116,6 +126,10 @@ export async function postWaitlist(payload: WaitlistPayload & BotPayload): Promi
 
 export function postAcademyInterest(payload: AcademyPayload & BotPayload) {
   return postJson("/academy-interest/", withVisit(payload)).then(() => undefined);
+}
+
+export function postMasterclassInterest(payload: MasterclassPayload & BotPayload) {
+  return postJson("/masterclass-interest/", withVisit(payload)).then(() => undefined);
 }
 
 /** Attach the first page of this visit to a form, without overwriting fields the form set itself. */

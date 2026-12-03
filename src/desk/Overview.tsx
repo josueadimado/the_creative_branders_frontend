@@ -38,6 +38,7 @@ type OverviewData = {
   waitlist: number;
   newsletter: number;
   academy: number;
+  masterclass: number;
   latest_inquiries: Inquiry[];
   leading_projects: ProjectCard[];
 };
@@ -256,6 +257,12 @@ export default function Overview() {
           >
             <Plus size={16} aria-hidden="true" />
             New note
+          </Link>
+          <Link
+            to="/desk/masterclass"
+            className="inline-flex items-center gap-2 rounded-full border border-mist bg-paper px-4 py-2 text-sm font-medium text-navy hover:border-deep/30"
+          >
+            AI Masterclass ({data.masterclass ?? 0})
           </Link>
         </div>
         <p className="mt-4 text-[11px] text-slate">

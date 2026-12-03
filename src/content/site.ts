@@ -57,6 +57,8 @@ export const site = {
    */
   smartcrm: { launched: false },
   academy: { launched: false },
+  /** Interest list for the online AI masterclass. Share /ai-masterclass while gauging demand. */
+  masterclass: { launched: true },
 } as const;
 
 /**

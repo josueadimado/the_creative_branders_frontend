@@ -272,7 +272,7 @@ export function trackWhatsApp(button: string) {
 }
 
 /** SmartCRM, Academy, or the newsletter. Sent only after analytics consent. */
-export function trackWaitlistSignup(which: "smartcrm" | "academy" | "newsletter") {
+export function trackWaitlistSignup(which: "smartcrm" | "academy" | "newsletter" | "masterclass") {
   track("waitlist_signup", { which });
 }
 

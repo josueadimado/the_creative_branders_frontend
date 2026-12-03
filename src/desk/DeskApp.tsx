@@ -20,6 +20,7 @@ import {
   Map,
   Settings,
   Signpost,
+  Sparkles,
   Users,
   X,
   type LucideIcon,
@@ -85,6 +86,7 @@ const groups: { label: string; links: { to: string; label: string; icon: LucideI
       { to: "/desk/waitlist", label: "Waitlist", icon: Users },
       { to: "/desk/newsletter", label: "Newsletter", icon: Mail },
       { to: "/desk/academy", label: "Academy", icon: GraduationCap },
+      { to: "/desk/masterclass", label: "AI Masterclass", icon: Sparkles },
     ],
   },
   {
@@ -404,6 +406,7 @@ function DeskRoutes() {
         <Route path="waitlist" element={<MessagesDesk kind="waitlist" />} />
         <Route path="newsletter" element={<MessagesDesk kind="newsletter" />} />
         <Route path="academy" element={<MessagesDesk kind="academy" />} />
+        <Route path="masterclass" element={<MessagesDesk kind="masterclass" />} />
       </Route>
     </Routes>
   );

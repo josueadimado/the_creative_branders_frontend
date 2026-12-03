@@ -56,6 +56,7 @@ export default function Footer() {
   const products = [
     { to: "/smartcrm", label: "SmartCRM", launched: site.smartcrm.launched },
     { to: "/academy", label: "Academy", launched: site.academy.launched },
+    { to: "/ai-masterclass", label: "AI Masterclass", launched: site.masterclass.launched },
   ];
 
   const legal = [

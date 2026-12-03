@@ -4,6 +4,7 @@ import Home from "../pages/Home";
 import About from "../pages/About";
 import Academy from "../pages/Academy";
 import Contact from "../pages/Contact";
+import Masterclass from "../pages/Masterclass";
 import InsightArticle from "../pages/InsightArticle";
 import Insights from "../pages/Insights";
 import LegalPage from "../pages/LegalPage";
@@ -39,6 +40,7 @@ export function publicRouteElements(pathPrefix: "" | "/fr") {
       <Route path={p("/insights/:slug")} element={<InsightArticle />} />
       <Route path={p("/smartcrm")} element={<SmartCRM />} />
       <Route path={p("/academy")} element={<Academy />} />
+      <Route path={p("/ai-masterclass")} element={<Masterclass />} />
       <Route path={p("/contact")} element={<Contact />} />
       {pathPrefix === "" ? (
         <Route

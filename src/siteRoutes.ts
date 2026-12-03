@@ -7,6 +7,7 @@ function launchedProductPaths(): string[] {
   const paths: string[] = [];
   if (site.smartcrm.launched) paths.push("/smartcrm");
   if (site.academy.launched) paths.push("/academy");
+  if (site.masterclass.launched) paths.push("/ai-masterclass");
   return paths;
 }
 
