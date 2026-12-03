@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { track } from "../lib/analytics";
 import { useInsightsMenu } from "../content/contentDesk";
+import { site } from "../content/site";
 import { localeFromPath, localizedPath } from "../i18n/locale";
 import { useDisplayLocation } from "./DisplayLocation";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -20,6 +21,7 @@ export default function Navbar() {
     { to: "/#services", label: t("nav:services") },
     { to: "/work", label: t("nav:work") },
     { to: "/about", label: t("nav:about") },
+    ...(site.masterclass.launched ? [{ to: "/ai-masterclass", label: t("nav:masterclass") }] : []),
     ...(showInsights ? [{ to: "/insights", label: t("nav:insights") }] : []),
   ];
 

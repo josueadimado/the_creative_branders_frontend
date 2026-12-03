@@ -263,6 +263,7 @@ export default function Home() {
     { href: "#services", label: t("nav:services") },
     { href: "/work", label: t("nav:work") },
     { href: "/about", label: t("nav:about") },
+    ...(site.masterclass.launched ? [{ href: "/ai-masterclass", label: t("nav:masterclass") }] : []),
     ...(showInsights ? [{ href: "/insights", label: t("nav:insights") }] : []),
   ];
   const [menuOpen, setMenuOpen] = useState(false);
