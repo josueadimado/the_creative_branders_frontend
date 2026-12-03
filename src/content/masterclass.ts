@@ -4,12 +4,12 @@ export const masterclass = {
   seo: {
     title: "AI Masterclass",
     description:
-      "Register your interest for an online masterclass on using AI effectively across industries and domains. Date announced once the cohort is ready.",
+      "Register your interest for an online masterclass on the effective use of AI across industries and domains. Date announced once the cohort is ready.",
     path: "/ai-masterclass",
   },
   hero: {
     kicker: "Online masterclass",
-    title: "Use AI effectively — across industries and domains",
+    title: "Effective use of AI",
     lede: "A practical session on how to apply AI in real work: marketing, operations, product, education, and more. Register your interest now. We’ll announce the date when enough people are ready.",
   },
   facts: [
@@ -26,18 +26,6 @@ export const masterclass = {
       title: "Who it’s for",
       body: "Founders, operators, marketers, educators, and teams who want practical AI habits — whether you’re just starting or already experimenting.",
     },
-    {
-      title: "Why register now",
-      body: "We’re gauging interest before locking a date. Join the list and you’ll hear first when registration opens.",
-    },
-  ],
-  topics: [
-    "How to brief AI so answers actually help",
-    "Marketing, sales, and customer conversations",
-    "Operations, admin, and reporting",
-    "Product, research, and content work",
-    "Education, learning, and knowledge teams",
-    "What to keep human — judgment, trust, and taste",
   ],
   form: {
     title: "Register your interest",

@@ -38,17 +38,6 @@ export default function Masterclass() {
                 <p className="type-body mt-4 text-slate">{block.body}</p>
               </div>
             ))}
-            <div>
-              <h2 className="type-title text-navy">Topics we’ll explore</h2>
-              <ul className="mt-6 space-y-3">
-                {masterclass.topics.map((topic) => (
-                  <li key={topic} className="flex gap-3 text-sm leading-6 text-slate">
-                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-signal" aria-hidden="true" />
-                    <span>{topic}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
           <MasterclassForm />
         </div>
