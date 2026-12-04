@@ -51,7 +51,7 @@ export type MasterclassPayload = {
   phone: string;
   whatsapp: string;
   industry: string;
-  role?: string;
+  role: string;
   experience?: string;
   message?: string;
   consent: boolean;

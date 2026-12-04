@@ -75,6 +75,11 @@ function MasterclassForm() {
       setError("Please choose an industry so we can shape the session.");
       return;
     }
+    if (!role.trim()) {
+      setStatus("error");
+      setError("Please enter your current work or position.");
+      return;
+    }
     const phoneFull = phoneWithCode(phoneDial, phone);
     const whatsappFull = phoneWithCode(whatsappDial, whatsapp);
     if (!phoneFull) {
@@ -94,7 +99,7 @@ function MasterclassForm() {
         phone: phoneFull,
         whatsapp: whatsappFull,
         industry,
-        role: role || undefined,
+        role: role.trim(),
         experience: experience || undefined,
         message: message || undefined,
         consent: true,
@@ -203,9 +208,13 @@ function MasterclassForm() {
       </label>
 
       <label className="type-caption mt-5 block font-medium text-navy" htmlFor="mc-role">
-        Role or company <span className="text-slate">(optional)</span>
+        Current work/position
+        <span className="text-red-600" aria-hidden="true">
+          {" *"}
+        </span>
         <input
           id="mc-role"
+          required
           autoComplete="organization-title"
           value={role}
           onChange={(event) => setRole(event.target.value)}
