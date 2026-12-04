@@ -1,37 +1,37 @@
-/** Words for the AI masterclass interest page. Date stays TBA until enough people register. */
+/** Words for the AI masterclass interest page — signup only, no schedule or pricing yet. */
 
 export const masterclass = {
   seo: {
     title: "AI Masterclass",
     description:
-      "Register your interest for an online masterclass on the effective use of AI across industries and domains. Date announced once the cohort is ready.",
+      "Register your interest for a practical masterclass on the effective use of AI across industries and domains. We’ll share details when the session is ready.",
     path: "/ai-masterclass",
   },
   hero: {
-    kicker: "Online masterclass",
+    kicker: "AI Masterclass",
     title: "Effective use of AI",
-    lede: "A practical session on how to apply AI in real work: marketing, operations, product, education, and more. Register your interest now. We’ll announce the date when enough people are ready.",
+    lede: "A practical session on applying AI in real work — marketing, operations, product, education, and more. Register your interest and we’ll update you when it’s ready.",
   },
-  facts: [
-    { label: "Format", value: "Online" },
-    { label: "Date", value: "To be announced" },
-    { label: "Cost", value: "Interest list first — details when we set the date" },
-  ],
   blocks: [
     {
-      title: "What we’ll cover",
-      body: "Clear ways to use AI in day-to-day work — not hype. You’ll leave with concepts you can try in your own industry, and a sharper sense of where AI helps versus where people still lead.",
+      title: "What you’ll get",
+      body: "Clear ways to use AI in day-to-day work — not hype. You’ll leave with ideas you can try in your own industry, and a sharper sense of where AI helps versus where people still lead.",
     },
     {
       title: "Who it’s for",
       body: "Founders, operators, marketers, educators, and teams who want practical AI habits — whether you’re just starting or already experimenting.",
     },
+    {
+      title: "What’s next",
+      body: "Join the interest list. We’ll share details when the session is ready — nothing is locked in yet.",
+    },
   ],
   form: {
     title: "Register your interest",
-    success: "You’re on the list. We’ll email you when the date is set.",
+    intro: "Leave your details. We’ll only use them to update you about this masterclass.",
+    success: "Thanks — you’re on the interest list. We’ll be in touch when the session is ready.",
     followUp: "No spam — only updates about this masterclass.",
-    submit: "Join the interest list",
+    submit: "Register your interest",
   },
   industries: [
     { value: "", label: "Select your industry" },

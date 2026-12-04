@@ -13,22 +13,14 @@ import { postMasterclassInterest } from "../lib/api";
 const fieldClass =
   "mt-2 w-full border border-mist bg-paper px-4 py-3.5 text-[17px] text-navy outline-none transition-colors focus:border-deep";
 
+/**
+ * Interest-only page: people join the list; schedule and pricing come later.
+ */
 export default function Masterclass() {
   return (
     <>
       <Seo {...masterclass.seo} index={site.masterclass.launched} />
       <TextHero kicker={masterclass.hero.kicker} title={masterclass.hero.title} lede={masterclass.hero.lede} />
-
-      <section className="border-b border-mist bg-white py-10">
-        <div className="mx-auto grid max-w-6xl gap-8 px-6 sm:grid-cols-3">
-          {masterclass.facts.map((fact) => (
-            <div key={fact.label}>
-              <p className="type-caption font-semibold text-deep">{fact.label}</p>
-              <p className="mt-2 text-sm leading-6 text-slate">{fact.value}</p>
-            </div>
-          ))}
-        </div>
-      </section>
 
       <section className="bg-paper py-28 sm:py-36">
         <div className="mx-auto grid max-w-6xl gap-20 px-6 lg:grid-cols-2">
@@ -83,7 +75,7 @@ function MasterclassForm() {
     setError("");
     if (!consent) {
       setStatus("error");
-      setError("Please agree so we can email you about this masterclass.");
+      setError("Please agree so we can update you about this masterclass.");
       return;
     }
     if (!industry) {
@@ -152,7 +144,7 @@ function MasterclassForm() {
     >
       {bot.field}
       <h3 className="type-title text-navy">{masterclass.form.title}</h3>
-      <p className="mt-3 text-sm leading-6 text-slate">We’ll only use these details to update you about this session.</p>
+      <p className="mt-3 text-sm leading-6 text-slate">{masterclass.form.intro}</p>
 
       <label className="type-caption mt-8 block font-medium text-navy" htmlFor="mc-name">
         Name
