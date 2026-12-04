@@ -282,7 +282,7 @@ function InterestList() {
 
       {rows.length > 0 ? (
         <ul className="overflow-hidden rounded-[1.75rem] border border-mist bg-white">
-          {rows.map((row) => {
+          {rows.map((row, index) => {
             const industry = labelFor(industryLabel, row.industry);
             const experience = labelFor(experienceLabel, row.experience);
             const contact = preferredContact(row);
@@ -294,8 +294,14 @@ function InterestList() {
               <li key={row.id} className="border-b border-mist last:border-0">
                 <Link
                   to={`/desk/masterclass/${row.id}`}
-                  className="group flex items-start gap-4 px-5 py-4 transition-colors hover:bg-paper/80 sm:px-6 sm:py-5"
+                  className="group flex items-start gap-3 px-5 py-4 transition-colors hover:bg-paper/80 sm:gap-4 sm:px-6 sm:py-5"
                 >
+                  <span
+                    className="mt-3 w-6 shrink-0 text-center text-sm font-medium tabular-nums text-slate sm:mt-3.5 sm:w-7"
+                    aria-label={`Interest ${index + 1}`}
+                  >
+                    {index + 1}
+                  </span>
                   <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-tint font-display text-sm font-semibold text-deep transition-transform duration-200 group-hover:scale-[1.03]">
                     {initials(row.name)}
                   </span>
