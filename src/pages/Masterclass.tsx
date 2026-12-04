@@ -99,7 +99,7 @@ function MasterclassForm() {
     try {
       await postMasterclassInterest({
         name,
-        email,
+        email: email.trim() || undefined,
         phone: contactMethod === "phone" ? numberFull : "",
         whatsapp: contactMethod === "whatsapp" ? numberFull : "",
         industry,
@@ -159,11 +159,10 @@ function MasterclassForm() {
       </label>
 
       <label className="type-caption mt-5 block font-medium text-navy" htmlFor="mc-email">
-        Email
+        Email <span className="text-slate">(optional)</span>
         <input
           id="mc-email"
           type="email"
-          required
           autoComplete="email"
           value={email}
           onChange={(event) => setEmail(event.target.value)}

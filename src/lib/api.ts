@@ -47,7 +47,7 @@ export type AcademyPayload = {
 
 export type MasterclassPayload = {
   name: string;
-  email: string;
+  email?: string;
   /** Only one of phone or WhatsApp is filled — the other stays empty. */
   phone?: string;
   whatsapp?: string;
