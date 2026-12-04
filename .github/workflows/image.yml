@@ -63,6 +63,7 @@ jobs:
 
       # The image is published above. This asks Dokploy to download it and restart the site.
       # Add a repository secret named DOKPLOY_DEPLOY_WEBHOOK with the webhook from the frontend service.
+      # Dokploy expects a GitHub-style push body with the branch, or it replies "Branch Not Match".
       - name: Deploy the new image
         env:
           WEBHOOK: ${{ secrets.DOKPLOY_DEPLOY_WEBHOOK }}
@@ -71,4 +72,7 @@ jobs:
             echo "::warning::No DOKPLOY_DEPLOY_WEBHOOK secret. The image was published. Deploy the frontend service in Dokploy so the live site updates."
             exit 0
           fi
-          curl --fail --silent --show-error --request POST "$WEBHOOK"
+          curl --fail --silent --show-error --request POST "$WEBHOOK" \
+            --header "Content-Type: application/json" \
+            --header "X-GitHub-Event: push" \
+            --data '{"ref":"refs/heads/main","repository":{"full_name":"josueadimado/the_creative_branders_frontend"}}'
