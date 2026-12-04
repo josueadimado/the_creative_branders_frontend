@@ -83,6 +83,10 @@ try {
   browser = await chromium.launch({ channel: "chrome" });
 }
 const page = await browser.newPage();
+// Tell the app this visit is only for saving HTML, so the cookie banner stays closed.
+await page.addInitScript(() => {
+  window.__TCB_PRERENDER__ = true;
+});
 
 try {
   for (const route of routes) {
@@ -107,6 +111,11 @@ try {
       const message = error instanceof Error ? error.message : String(error);
       fail(`${route} did not become ready. ${message}`);
     }
+    // Belt-and-suspenders: never leave the consent dialog in the saved HTML.
+    await page.evaluate(() => {
+      document.querySelectorAll("[data-cookie-notice]").forEach((node) => node.remove());
+      delete document.body.dataset.cookieBanner;
+    });
     const html = await page.content();
     const savedTitle = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
     if (!savedTitle || (!isHome && savedTitle === shellTitle)) {

@@ -27,6 +27,9 @@ export default function CookieNotice() {
   const showMarketing = hasMarketingTracker();
 
   useEffect(() => {
+    // Prerender saves a finished HTML snapshot. Opening the banner there would
+    // bake it into every page — then real visits flash it before React closes it.
+    if (window.__TCB_PRERENDER__) return;
     if (!bannerCanAppear()) return;
     const saved = readConsent();
     if (saved?.analytics) loadAnalytics();
@@ -81,6 +84,7 @@ export default function CookieNotice() {
       role="dialog"
       aria-modal="true"
       aria-label={t("aria")}
+      data-cookie-notice
       className="fixed bottom-0 left-0 right-0 z-[70] rounded-t-2xl border border-mist bg-white px-4 pt-4 text-navy shadow-[0_8px_30px_rgba(14,30,43,0.08)] max-sm:pb-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-4 sm:left-4 sm:right-auto sm:w-full sm:max-w-[360px] sm:rounded-2xl sm:p-4"
     >
       {view === "ask" ? (

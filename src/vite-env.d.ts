@@ -24,4 +24,6 @@ interface Window {
   prerenderReady?: boolean;
   /** True once the content API has answered, or the starter file has been chosen because it could not. */
   contentDeskReady?: boolean;
+  /** Set by the prerender script so UI that should stay off the saved HTML can skip opening. */
+  __TCB_PRERENDER__?: boolean;
 }
