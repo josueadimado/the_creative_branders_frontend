@@ -1,5 +1,6 @@
-import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
+import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "react";
 import { Link } from "react-router-dom";
+import ModalSelect, { type ModalSelectOption } from "../components/ModalSelect";
 
 const fieldClass =
   "w-full rounded-xl border border-mist bg-paper px-3.5 py-2.5 text-base text-navy outline-none transition-colors placeholder:text-slate/70 focus:border-deep focus:bg-white";
@@ -30,8 +31,36 @@ export function Area({ className, ...props }: TextareaHTMLAttributes<HTMLTextAre
   return <textarea {...props} className={`${fieldClass} min-h-32 leading-6 ${className ?? ""}`} />;
 }
 
-export function SelectInput(props: SelectHTMLAttributes<HTMLSelectElement>) {
-  return <select {...props} className={fieldClass} />;
+/** Desk dropdown that opens the same centered modal used on the public site. */
+export function SelectInput({
+  id,
+  value,
+  onChange,
+  options,
+  placeholder = "Choose…",
+  modalTitle,
+  required,
+}: {
+  id?: string;
+  value: string;
+  onChange: (value: string) => void;
+  options: ModalSelectOption[];
+  placeholder?: string;
+  modalTitle?: string;
+  required?: boolean;
+}) {
+  return (
+    <ModalSelect
+      id={id || "desk-select"}
+      value={value}
+      onChange={onChange}
+      options={options}
+      placeholder={placeholder}
+      modalTitle={modalTitle}
+      required={required}
+      className="!mt-0 rounded-xl border-mist bg-paper px-3.5 py-2.5 text-base"
+    />
+  );
 }
 
 export function Check({

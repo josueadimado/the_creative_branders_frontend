@@ -263,6 +263,13 @@ export function countryByCode(code: string): CountryOption | undefined {
   return countries.find((country) => country.code === code);
 }
 
+/** Turns a country code such as GH into a flag emoji drawn by the browser. */
+export function flagEmoji(code: string): string {
+  return code
+    .toUpperCase()
+    .replace(/./g, (letter) => String.fromCodePoint(127397 + letter.charCodeAt(0)));
+}
+
 /**
  * Guess the country from a stored number like "+254 733…".
  * Longer dial codes win (so 1242 beats 1). Shared codes such as +1 keep

@@ -491,11 +491,13 @@ function ProjectEdit({ id }: { id: string }) {
               </Field>
             </div>
             <Field label="Main service">
-              <SelectInput value={project.family} onChange={(event) => set("family", event.target.value)}>
-                {FAMILIES.map(([value, label]) => (
-                  <option key={value} value={value}>{label}</option>
-                ))}
-              </SelectInput>
+              <SelectInput
+                id="project-family"
+                value={project.family}
+                onChange={(next) => set("family", next)}
+                modalTitle="Main service"
+                options={FAMILIES.map(([value, label]) => ({ value, label }))}
+              />
             </Field>
             <fieldset>
               <legend className="mb-2 text-sm font-medium">Also listed under</legend>

@@ -2,6 +2,7 @@ import { FormEvent, useState } from "react";
 import { Link } from "react-router-dom";
 import ConsentCheckbox from "../components/ConsentCheckbox";
 import { useBotGuard } from "../components/BotGuard";
+import ModalSelect from "../components/ModalSelect";
 import PhoneCodeField, { phoneWithCode } from "../components/PhoneCodeField";
 import Seo from "../components/Seo";
 import TextHero from "../components/TextHero";
@@ -225,22 +226,21 @@ function MasterclassForm() {
         />
       ) : null}
 
-      <label className="type-caption mt-5 block font-medium text-navy" htmlFor="mc-industry">
-        Which industry best fits your profession
-        <select
+      <div className="mt-5">
+        <ModalSelect
           id="mc-industry"
+          label="Which industry best fits your profession"
           required
           value={industry}
-          onChange={(event) => setIndustry(event.target.value)}
-          className={fieldClass}
-        >
-          {masterclass.industries.map((option) => (
-            <option key={option.label} value={option.value} disabled={option.value === ""}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-      </label>
+          onChange={setIndustry}
+          placeholder="Select your industry"
+          options={masterclass.industries.map((option) => ({
+            value: option.value,
+            label: option.label,
+            disabled: option.value === "",
+          }))}
+        />
+      </div>
 
       <label className="type-caption mt-5 block font-medium text-navy" htmlFor="mc-role">
         Current work/position
@@ -257,21 +257,20 @@ function MasterclassForm() {
         />
       </label>
 
-      <label className="type-caption mt-5 block font-medium text-navy" htmlFor="mc-experience">
-        Experience with AI <span className="text-slate">(optional)</span>
-        <select
+      <div className="mt-5">
+        <ModalSelect
           id="mc-experience"
+          label="Experience with AI (optional)"
           value={experience}
-          onChange={(event) => setExperience(event.target.value)}
-          className={fieldClass}
-        >
-          {masterclass.experienceLevels.map((option) => (
-            <option key={option.label} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-      </label>
+          onChange={setExperience}
+          placeholder="How familiar are you with AI?"
+          options={masterclass.experienceLevels.map((option) => ({
+            value: option.value,
+            label: option.label,
+            disabled: option.value === "",
+          }))}
+        />
+      </div>
 
       <label className="type-caption mt-5 block font-medium text-navy" htmlFor="mc-message">
         What would you love to learn/gain from this masterclass

@@ -3,8 +3,10 @@ import { ArrowUpRight, ChevronDown, Globe } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useBotGuard } from "./BotGuard";
 import ConsentCheckbox from "./ConsentCheckbox";
+import CountryCodeModal from "./CountryCodeModal";
+import ModalSelect from "./ModalSelect";
 import { budgetOptionsGhs, budgetOptionsUsd, type BudgetCurrency } from "../content/contact";
-import { countries, countryByCode } from "../data/countries";
+import { countries, countryByCode, flagEmoji } from "../data/countries";
 import { whatsappLink } from "../data/socials";
 import { postInquiry } from "../lib/api";
 import { track, trackWhatsApp } from "../lib/analytics";
@@ -46,6 +48,7 @@ export default function InquiryForm({ layout = "stack" }: { layout?: "stack" | "
   const [dialCode, setDialCode] = useState("GH");
   // Stays true after they pick a calling code themselves, so changing country does not overwrite it.
   const [dialChosen, setDialChosen] = useState(false);
+  const [dialOpen, setDialOpen] = useState(false);
   const [company, setCompany] = useState("");
   const [country, setCountry] = useState("");
   const [needs, setNeeds] = useState(emptyNeeds);
@@ -226,23 +229,19 @@ export default function InquiryForm({ layout = "stack" }: { layout?: "stack" | "
         />
       </Field>
       <div className={split ? "grid gap-4 sm:grid-cols-2" : "space-y-5"}>
-        <Field label={t("forms:country")} htmlFor="inquiry-country">
-          <select
-            id="inquiry-country"
-            name="inquiry-country"
-            {...noSuggest}
-            value={country}
-            onChange={(event) => chooseCountry(event.target.value)}
-            className={fieldClass}
-          >
-            <option value="">{t("forms:choose")}</option>
-            {countries.map((item) => (
-              <option key={item.code} value={item.name}>
-                {item.name}
-              </option>
-            ))}
-          </select>
-        </Field>
+        <ModalSelect
+          id="inquiry-country"
+          name="inquiry-country"
+          label={t("forms:country")}
+          value={country}
+          onChange={chooseCountry}
+          placeholder={t("forms:choose")}
+          options={[
+            { value: "", label: t("forms:choose"), disabled: true },
+            ...countries.map((item) => ({ value: item.name, label: item.name })),
+          ]}
+          className={split ? "rounded-md bg-white" : ""}
+        />
         <Field label={t("forms:phone")} htmlFor="inquiry-phone">
           {/* One box, so clicking the number highlights the flag and the number together. */}
           <span
@@ -250,44 +249,28 @@ export default function InquiryForm({ layout = "stack" }: { layout?: "stack" | "
               split ? "rounded-md bg-white" : "bg-paper"
             }`}
           >
-            <span className="relative flex shrink-0 self-stretch border-r border-mist">
-              <span
-                className={`pointer-events-none flex items-center gap-1.5 px-3 ${
-                  split ? "py-3" : "py-3.5"
-                }`}
-              >
-                {calling ? (
-                  <>
-                    {/* A letter flag, drawn by the browser. An outside picture was blocked and showed as a broken icon. */}
-                    <span className="text-base leading-none" aria-hidden="true">
-                      {flagEmoji(calling.code)}
-                    </span>
-                    <span className="text-sm tabular-nums text-navy">+{calling.dial}</span>
-                  </>
-                ) : (
-                  <Globe className="size-4 text-slate" aria-hidden="true" />
-                )}
-                <ChevronDown className="size-3.5 shrink-0 text-slate" aria-hidden="true" />
-              </span>
-              <select
-                aria-label={calling ? `${calling.name} +${calling.dial}` : "Country calling code"}
-                name="inquiry-calling-code"
-                {...noSuggest}
-                value={dialCode}
-                onChange={(event) => {
-                  setDialCode(event.target.value);
-                  setDialChosen(true);
-                }}
-                className="absolute inset-0 cursor-pointer opacity-0"
-              >
-                <option value="">Code</option>
-                {countries.map((item) => (
-                  <option key={item.code} value={item.code}>
-                    {flagEmoji(item.code)} +{item.dial} {item.name}
-                  </option>
-                ))}
-              </select>
-            </span>
+            <button
+              type="button"
+              aria-label={calling ? `${calling.name} +${calling.dial}` : "Country calling code"}
+              aria-haspopup="dialog"
+              aria-expanded={dialOpen}
+              onClick={() => setDialOpen(true)}
+              className={`flex shrink-0 items-center gap-1.5 border-r border-mist px-3 transition-colors hover:bg-white ${
+                split ? "py-3" : "py-3.5"
+              }`}
+            >
+              {calling ? (
+                <>
+                  <span className="text-base leading-none" aria-hidden="true">
+                    {flagEmoji(calling.code)}
+                  </span>
+                  <span className="text-sm tabular-nums text-navy">+{calling.dial}</span>
+                </>
+              ) : (
+                <Globe className="size-4 text-slate" aria-hidden="true" />
+              )}
+              <ChevronDown className="size-3.5 shrink-0 text-slate" aria-hidden="true" />
+            </button>
             <input
               id="inquiry-phone"
               name="inquiry-phone"
@@ -300,6 +283,15 @@ export default function InquiryForm({ layout = "stack" }: { layout?: "stack" | "
               className={`min-w-0 flex-1 bg-transparent px-3 text-navy outline-none ${split ? "py-3 text-[15px]" : "py-3.5 text-[17px]"}`}
             />
           </span>
+          <CountryCodeModal
+            open={dialOpen}
+            value={dialCode}
+            onClose={() => setDialOpen(false)}
+            onChange={(code) => {
+              setDialCode(code);
+              setDialChosen(true);
+            }}
+          />
         </Field>
       </div>
 
@@ -325,19 +317,22 @@ export default function InquiryForm({ layout = "stack" }: { layout?: "stack" | "
 
       {/* Currency sits on the budget label, so the two lists start on the same line. */}
       <div className={split ? "grid gap-4 sm:grid-cols-2" : "space-y-5"}>
-        <div>
-          <label htmlFor="timeline" className="flex min-h-7 items-center type-caption font-medium text-navy">
-            {t("forms:timeline")}
-          </label>
-          <select id="timeline" name="inquiry-timeline" {...noSuggest} value={timeline} onChange={(event) => setTimeline(event.target.value)} className={fieldClass}>
-            <option value="">{t("forms:choose")}</option>
-            {TIMELINE_CHOICES.map((option) => (
-              <option key={option.value} value={option.value}>
-                {t(`forms:${option.labelKey}`)}
-              </option>
-            ))}
-          </select>
-        </div>
+        <ModalSelect
+          id="timeline"
+          name="inquiry-timeline"
+          label={t("forms:timeline")}
+          value={timeline}
+          onChange={setTimeline}
+          placeholder={t("forms:choose")}
+          options={[
+            { value: "", label: t("forms:choose"), disabled: true },
+            ...TIMELINE_CHOICES.map((option) => ({
+              value: option.value,
+              label: t(`forms:${option.labelKey}`),
+            })),
+          ]}
+          className={split ? "rounded-md bg-white" : ""}
+        />
         <div>
           <div className="flex min-h-7 items-center justify-between gap-3">
             <label htmlFor="budget" className="type-caption font-medium text-navy">
@@ -359,14 +354,19 @@ export default function InquiryForm({ layout = "stack" }: { layout?: "stack" | "
               ))}
             </div>
           </div>
-          <select id="budget" name="inquiry-budget" {...noSuggest} value={budget} onChange={(event) => setBudget(event.target.value)} className={fieldClass}>
-            <option value="">{t("forms:choose")}</option>
-            {budgetChoices.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
+          <ModalSelect
+            id="budget"
+            name="inquiry-budget"
+            value={budget}
+            onChange={setBudget}
+            placeholder={t("forms:choose")}
+            modalTitle={t("forms:budget")}
+            options={[
+              { value: "", label: t("forms:choose"), disabled: true },
+              ...budgetChoices.map((option) => ({ value: option, label: option })),
+            ]}
+            className={split ? "rounded-md bg-white" : ""}
+          />
         </div>
       </div>
       <Field label={t("forms:message")} htmlFor="message" mark>
@@ -403,13 +403,6 @@ export default function InquiryForm({ layout = "stack" }: { layout?: "stack" | "
       </button>
     </form>
   );
-}
-
-/** Turns a country code such as GH into its flag, for the phone-code list. */
-function flagEmoji(code: string): string {
-  return code
-    .toUpperCase()
-    .replace(/./g, (letter) => String.fromCodePoint(127397 + letter.charCodeAt(0)));
 }
 
 /** Joins the calling code and the number. An empty number is left off the message. */

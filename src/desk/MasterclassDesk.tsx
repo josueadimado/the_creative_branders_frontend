@@ -11,9 +11,8 @@ import {
   Sparkles,
   Trash2,
 } from "lucide-react";
-import { flagEmoji } from "../components/PhoneCodeField";
 import { masterclass } from "../content/masterclass";
-import { countryFromPhone } from "../data/countries";
+import { countryFromPhone, flagEmoji } from "../data/countries";
 import { deskJson, when } from "./api";
 import { Notice, TextInput } from "./ui";
 

@@ -136,13 +136,13 @@ function NoteEdit({ id }: { id: string }) {
           <Area value={note.description} onChange={(event) => set("description", event.target.value)} />
         </Field>
         <Field label="Service">
-          <SelectInput value={note.family} onChange={(event) => set("family", event.target.value)}>
-            {FAMILIES.map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </SelectInput>
+          <SelectInput
+            id="note-family"
+            value={note.family}
+            onChange={(next) => set("family", next)}
+            modalTitle="Service"
+            options={FAMILIES.map(([value, label]) => ({ value, label }))}
+          />
         </Field>
         <Field label="Date" hint="The day you want the note to show as published.">
           <TextInput
