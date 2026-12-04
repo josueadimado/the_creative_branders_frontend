@@ -22,8 +22,8 @@ export function Field({
   );
 }
 
-export function TextInput(props: InputHTMLAttributes<HTMLInputElement>) {
-  return <input {...props} className={fieldClass} />;
+export function TextInput({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
+  return <input {...props} className={`${fieldClass} ${className ?? ""}`} />;
 }
 
 export function Area({ className, ...props }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
