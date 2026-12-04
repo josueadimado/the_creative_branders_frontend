@@ -85,6 +85,11 @@ function MasterclassForm() {
       setError("Please enter your current work or position.");
       return;
     }
+    if (!message.trim()) {
+      setStatus("error");
+      setError("Please tell us what you would love to learn or gain from this masterclass.");
+      return;
+    }
     if (!contactMethod) {
       setStatus("error");
       setError("Please choose Phone or WhatsApp.");
@@ -105,7 +110,7 @@ function MasterclassForm() {
         industry,
         role: role.trim(),
         experience: experience || undefined,
-        message: message || undefined,
+        message: message.trim(),
         consent: true,
         ...bot.payload,
       });
@@ -267,11 +272,14 @@ function MasterclassForm() {
       </label>
 
       <label className="type-caption mt-5 block font-medium text-navy" htmlFor="mc-message">
-        What would you love to learn/gain from this masterclass{" "}
-        <span className="text-slate">(optional)</span>
+        What would you love to learn/gain from this masterclass
+        <span className="text-red-600" aria-hidden="true">
+          {" *"}
+        </span>
         <textarea
           id="mc-message"
           rows={4}
+          required
           value={message}
           onChange={(event) => setMessage(event.target.value)}
           className={`${fieldClass} resize-y`}

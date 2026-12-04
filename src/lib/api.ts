@@ -54,7 +54,7 @@ export type MasterclassPayload = {
   industry: string;
   role: string;
   experience?: string;
-  message?: string;
+  message: string;
   consent: boolean;
 };
 
