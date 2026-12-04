@@ -112,7 +112,10 @@ export default function Work() {
               allLabel={isFr ? t("all") : workPage.filters.all}
               label={isFr ? t("family") : workPage.filters.family}
               value={service}
-              options={serviceOptions.map((option) => ({ id: option.slug, label: option.label }))}
+              options={serviceOptions.map((option) => ({
+                id: option.slug,
+                label: isFr ? t(`family_${option.slug.replace(/-/g, "_")}`) : option.label,
+              }))}
               onChange={chooseService}
             />
           </div>

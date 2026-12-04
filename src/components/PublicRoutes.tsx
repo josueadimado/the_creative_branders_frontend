@@ -7,15 +7,14 @@ import Contact from "../pages/Contact";
 import Masterclass from "../pages/Masterclass";
 import InsightArticle from "../pages/InsightArticle";
 import Insights from "../pages/Insights";
-import LegalPage from "../pages/LegalPage";
+import Cookies from "../pages/Cookies";
 import NotFound from "../pages/NotFound";
 import Privacy from "../pages/Privacy";
 import ResponsibleAI from "../pages/ResponsibleAI";
 import SmartCRM from "../pages/SmartCRM";
+import Terms from "../pages/Terms";
 import Work from "../pages/Work";
 import WorkStudy from "../pages/WorkStudy";
-import { cookies } from "../content/cookies";
-import { terms } from "../content/terms";
 
 const StyleGuide = lazy(() => import("../pages/StyleGuide"));
 
@@ -53,8 +52,8 @@ export function publicRouteElements(pathPrefix: "" | "/fr") {
         />
       ) : null}
       <Route path={p("/privacy")} element={<Privacy />} />
-      <Route path={p("/terms")} element={<LegalPage {...terms} />} />
-      <Route path={p("/cookies")} element={<LegalPage {...cookies} />} />
+      <Route path={p("/terms")} element={<Terms />} />
+      <Route path={p("/cookies")} element={<Cookies />} />
       <Route path={p("/responsible-ai")} element={<ResponsibleAI />} />
       <Route path={p("/404")} element={<NotFound />} />
     </>

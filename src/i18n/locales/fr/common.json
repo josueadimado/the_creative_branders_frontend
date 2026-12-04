@@ -14,5 +14,16 @@
   "mobileNav": "Navigation mobile",
   "whatsappAria": "Discuter avec nous sur WhatsApp",
   "skipToContent": "Aller au contenu",
-  "loading": "Chargement"
+  "loading": "Chargement",
+  "tagline": "Conçu pour une croissance intelligente",
+  "close": "Fermer",
+  "search": "Rechercher",
+  "noMatches": "Aucun résultat.",
+  "chooseCountry": "Choisir un pays",
+  "chooseCountryHint": "Sélectionnez l’indicatif de votre numéro",
+  "searchCountry": "Rechercher un pays ou un indicatif",
+  "noCountries": "Aucun pays ne correspond à cette recherche.",
+  "chooseDialCode": "Choisir l’indicatif téléphonique",
+  "countryCodeAria": "Indicatif {{name}} +{{dial}}",
+  "numberPlaceholder": "Numéro"
 }

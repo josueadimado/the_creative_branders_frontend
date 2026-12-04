@@ -4,5 +4,6 @@
   "notFoundKicker": "404",
   "notFoundHeading": "Cette page n’existe pas.",
   "notFoundBody": "Le lien est peut-être ancien, ou l’adresse mal saisie. Retournez à l’accueil du studio.",
-  "notFoundHome": "Retour à l’accueil"
+  "notFoundHome": "Retour à l’accueil",
+  "lastUpdated": "Dernière mise à jour"
 }

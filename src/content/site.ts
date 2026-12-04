@@ -65,17 +65,21 @@ export const site = {
  * The extra lines under "Who we are" on the legal pages.
  * A blank registration number or street is left out.
  */
-export function legalPlaceLines(): string[] {
+export function legalPlaceLines(locale: "en" | "fr" = "en"): string[] {
   const lines: string[] = [];
   if (site.registrationNumber.trim()) {
-    lines.push(`Registration number: ${site.registrationNumber}.`);
+    lines.push(
+      locale === "fr"
+        ? `Numéro d’enregistrement : ${site.registrationNumber}.`
+        : `Registration number: ${site.registrationNumber}.`,
+    );
   }
   if (site.streetAddress.trim()) {
     lines.push(site.streetAddress.trim());
   }
   lines.push(`${site.address.city}, ${site.address.country}`);
-  lines.push(`Email: ${site.email}.`);
-  lines.push(`Call: ${site.phoneDisplay}.`);
+  lines.push(locale === "fr" ? `E-mail : ${site.email}.` : `Email: ${site.email}.`);
+  lines.push(locale === "fr" ? `Appel : ${site.phoneDisplay}.` : `Call: ${site.phoneDisplay}.`);
   lines.push(`WhatsApp: ${site.whatsapp.display}.`);
   return lines;
 }

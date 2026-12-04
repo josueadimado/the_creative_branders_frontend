@@ -14,6 +14,17 @@
   "mobileNav": "Mobile",
   "whatsappAria": "Chat with us on WhatsApp",
   "skipToContent": "Skip to content",
-  "loading": "Loading"
+  "loading": "Loading",
+  "tagline": "Designed for Intelligent Growth",
+  "close": "Close",
+  "search": "Search",
+  "noMatches": "No matches.",
+  "chooseCountry": "Choose country",
+  "chooseCountryHint": "Pick the dial code for your number",
+  "searchCountry": "Search country or code",
+  "noCountries": "No countries match that search.",
+  "chooseDialCode": "Choose country calling code",
+  "countryCodeAria": "Country code {{name}} +{{dial}}",
+  "numberPlaceholder": "Number"
 }
 

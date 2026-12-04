@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ChevronDown, Globe } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { countryByCode, flagEmoji } from "../data/countries";
 import CountryCodeModal from "./CountryCodeModal";
 
@@ -42,6 +43,7 @@ export default function PhoneCodeField({
   onDialCodeChange,
   onNumberChange,
 }: Props) {
+  const { t } = useTranslation("common");
   const calling = countryByCode(dialCode);
   const [open, setOpen] = useState(false);
 
@@ -59,7 +61,11 @@ export default function PhoneCodeField({
       <div className="mt-2 flex border border-mist bg-paper focus-within:border-deep">
         <button
           type="button"
-          aria-label={calling ? `Country code ${calling.name} +${calling.dial}` : "Choose country calling code"}
+          aria-label={
+            calling
+              ? t("countryCodeAria", { name: calling.name, dial: calling.dial })
+              : t("chooseDialCode")
+          }
           aria-haspopup="dialog"
           aria-expanded={open}
           onClick={() => setOpen(true)}
@@ -85,7 +91,7 @@ export default function PhoneCodeField({
           inputMode="tel"
           required={required}
           {...noSuggest}
-          placeholder="Number"
+          placeholder={t("numberPlaceholder")}
           value={number}
           onChange={(event) => onNumberChange(event.target.value)}
           className="min-w-0 flex-1 bg-transparent px-3 py-3.5 text-[17px] font-normal text-navy outline-none"

@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Check, ChevronDown, Search, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export type ModalSelectOption = {
   value: string;
@@ -44,6 +45,7 @@ export default function ModalSelect({
   modalTitle,
   className = "",
 }: Props) {
+  const { t } = useTranslation("common");
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
@@ -92,7 +94,7 @@ export default function ModalSelect({
     open && typeof document !== "undefined"
       ? createPortal(
           <div className="fixed inset-0 z-[80] flex items-end justify-center p-4 sm:items-center">
-            <button type="button" aria-label="Close" className="absolute inset-0 bg-navy/45 backdrop-blur-[2px]" onClick={close} />
+            <button type="button" aria-label={t("close")} className="absolute inset-0 bg-navy/45 backdrop-blur-[2px]" onClick={close} />
             <div
               role="dialog"
               aria-modal="true"
@@ -105,7 +107,7 @@ export default function ModalSelect({
                 </p>
                 <button
                   type="button"
-                  aria-label="Close"
+                  aria-label={t("close")}
                   className="rounded-xl border border-mist p-2 text-slate transition-colors hover:bg-paper hover:text-navy"
                   onClick={close}
                 >
@@ -126,7 +128,7 @@ export default function ModalSelect({
                       type="search"
                       value={query}
                       onChange={(event) => setQuery(event.target.value)}
-                      placeholder="Search"
+                      placeholder={t("search")}
                       autoComplete="off"
                       className="w-full rounded-xl border border-mist bg-paper py-3 pl-10 pr-3 text-[15px] font-normal text-navy outline-none placeholder:text-slate/70 focus:border-deep focus:bg-white"
                     />
@@ -136,7 +138,7 @@ export default function ModalSelect({
 
               <ul id={listId} role="listbox" className="min-h-0 flex-1 overflow-y-auto py-2">
                 {filtered.length === 0 ? (
-                  <li className="px-5 py-12 text-center text-sm font-normal text-slate">No matches.</li>
+                  <li className="px-5 py-12 text-center text-sm font-normal text-slate">{t("noMatches")}</li>
                 ) : (
                   filtered.map((item) => {
                     const isOn = item.value === value;

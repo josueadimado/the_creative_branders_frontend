@@ -42,7 +42,8 @@ function followingStudies(slug: string, studies: PortfolioItem[]): PortfolioItem
  * the solution, the stack, and what was delivered.
  */
 export default function WorkStudy() {
-  const { t } = useTranslation(["work", "cta"]);
+  const { t, i18n } = useTranslation(["work", "cta"]);
+  const isFr = i18n.language?.startsWith("fr");
   const { slug } = useParams();
   const item = useProject(slug);
   const catalog = useProjects();
@@ -66,7 +67,8 @@ export default function WorkStudy() {
   // The clinic booking page shows a phone number, so that shot stays off this page.
   const images = studyScreenshots(item).filter((src) => src !== "/images/work/relief-chiropractic/homepage.jpg");
   const sector = visibleText(item.sector);
-  const kicker = [sector, familyLabel(item.family)].filter(Boolean).join(" · ");
+  const serviceName = isFr ? t(`work:family_${item.family.replace(/-/g, "_")}`) : familyLabel(item.family);
+  const kicker = [sector, serviceName].filter(Boolean).join(" · ");
   const description = summary ?? workPage.lede;
   const next = followingStudies(item.slug, catalog);
   const origin = (import.meta.env.VITE_SITE_URL || "").replace(/\/$/, "");
@@ -111,7 +113,7 @@ export default function WorkStudy() {
             ) : null}
             <h1 className="mt-5 text-balance font-display text-4xl font-semibold leading-[1.05] text-navy sm:text-5xl lg:text-7xl">{name}</h1>
             {item.relationship === "venture" ? (
-              <p className="type-caption mt-4 text-slate">Studio venture</p>
+              <p className="type-caption mt-4 text-slate">{t("work:studioVenture")}</p>
             ) : null}
             {summary ? <p className="type-lede mt-6 max-w-xl text-slate">{summary}</p> : null}
             {liveUrl ? (

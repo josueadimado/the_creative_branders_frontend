@@ -27,5 +27,10 @@
   "visit": "Visit site",
   "similar": "Discuss a similar project",
   "company": "Company",
-  "country": "Country"
+  "country": "Country",
+  "family_brand_websites": "Brand and websites",
+  "family_web_applications": "Web applications",
+  "family_mobile_apps": "Mobile apps",
+  "family_automation_reporting": "Automation and reporting",
+  "studioVenture": "Studio venture"
 }

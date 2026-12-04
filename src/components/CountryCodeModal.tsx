@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Check, Search, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { countries, flagEmoji, type CountryOption } from "../data/countries";
 
 type Props = {
@@ -15,6 +16,7 @@ type Props = {
  * Shared by the masterclass phone field and the project brief form.
  */
 export default function CountryCodeModal({ open, value, onClose, onChange }: Props) {
+  const { t } = useTranslation("common");
   const [query, setQuery] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
   const listId = useId();
@@ -60,7 +62,7 @@ export default function CountryCodeModal({ open, value, onClose, onChange }: Pro
 
   return createPortal(
     <div className="fixed inset-0 z-[80] flex items-end justify-center p-4 sm:items-center">
-      <button type="button" aria-label="Close country picker" className="absolute inset-0 bg-navy/45 backdrop-blur-[2px]" onClick={onClose} />
+      <button type="button" aria-label={t("close")} className="absolute inset-0 bg-navy/45 backdrop-blur-[2px]" onClick={onClose} />
       <div
         role="dialog"
         aria-modal="true"
@@ -70,13 +72,13 @@ export default function CountryCodeModal({ open, value, onClose, onChange }: Pro
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-mist px-5 py-4">
           <div>
             <p id={titleId} className="font-display text-xl font-semibold text-navy">
-              Choose country
+              {t("chooseCountry")}
             </p>
-            <p className="mt-0.5 text-sm font-normal text-slate">Pick the dial code for your number</p>
+            <p className="mt-0.5 text-sm font-normal text-slate">{t("chooseCountryHint")}</p>
           </div>
           <button
             type="button"
-            aria-label="Close"
+            aria-label={t("close")}
             className="rounded-xl border border-mist p-2 text-slate transition-colors hover:bg-paper hover:text-navy"
             onClick={onClose}
           >
@@ -96,7 +98,7 @@ export default function CountryCodeModal({ open, value, onClose, onChange }: Pro
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search country or code"
+              placeholder={t("searchCountry")}
               autoComplete="off"
               className="w-full rounded-xl border border-mist bg-paper py-3 pl-10 pr-3 text-[15px] font-normal text-navy outline-none placeholder:text-slate/70 focus:border-deep focus:bg-white"
             />
@@ -105,7 +107,7 @@ export default function CountryCodeModal({ open, value, onClose, onChange }: Pro
 
         <ul id={listId} role="listbox" className="min-h-0 flex-1 overflow-y-auto py-2">
           {filtered.length === 0 ? (
-            <li className="px-5 py-12 text-center text-sm font-normal text-slate">No countries match that search.</li>
+            <li className="px-5 py-12 text-center text-sm font-normal text-slate">{t("noCountries")}</li>
           ) : (
             filtered.map((item) => {
               const selected = item.code === value;

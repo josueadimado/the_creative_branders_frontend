@@ -90,9 +90,11 @@ export function getArticle(slug: string | undefined): InsightArticle | undefined
   return articles.find((article) => article.slug === slug);
 }
 
-export function formatInsightDate(iso: string): string {
+export function formatInsightDate(iso: string, locale: "en" | "fr" = "en"): string {
   const [year, month, day] = iso.split("-").map(Number);
-  const names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const namesEn = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const namesFr = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
   if (!year || !month || !day) return iso;
+  const names = locale === "fr" ? namesFr : namesEn;
   return `${day} ${names[month - 1]} ${year}`;
 }
