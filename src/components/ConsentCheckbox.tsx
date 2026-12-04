@@ -33,7 +33,12 @@ export default function ConsentCheckbox({
         {children ?? (
           <>
             {t("consentEnquiry", { name: site.name })}{" "}
-            <LocaleLink to="/privacy" className="text-deep underline hover:text-deep-hover">
+            <LocaleLink
+              to="/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-deep underline hover:text-deep-hover"
+            >
               {t("privacyPolicy")}
             </LocaleLink>
             .

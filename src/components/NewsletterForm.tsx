@@ -80,7 +80,12 @@ export default function NewsletterForm({ onSubscribed }: { onSubscribed?: () => 
       </div>
       <ConsentCheckbox id={consentId} checked={consent} onChange={setConsent} className="text-navy/80">
         {t("consentNewsletter", { name: site.name })}{" "}
-        <LocaleLink to="/privacy" className="text-deep underline hover:text-deep-hover">
+        <LocaleLink
+          to="/privacy"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-deep underline hover:text-deep-hover"
+        >
           {t("privacyPolicy")}
         </LocaleLink>
         .
