@@ -182,7 +182,6 @@ function MasterclassForm() {
             {" *"}
           </span>
         </legend>
-        <p className="mt-1 text-sm leading-6 text-slate">Choose Phone or WhatsApp — we’ll ask for that number only.</p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {(
             [
