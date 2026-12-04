@@ -34,6 +34,7 @@ import JourneysAnalytics from "./analytics/JourneysAnalytics";
 import OverviewAnalytics from "./analytics/OverviewAnalytics";
 import PagesAnalytics from "./analytics/PagesAnalytics";
 import SourcesAnalytics from "./analytics/SourcesAnalytics";
+import MasterclassDesk from "./MasterclassDesk";
 import MessagesDesk from "./MessagesDesk";
 import NotesDesk from "./NotesDesk";
 import Overview from "./Overview";
@@ -406,7 +407,8 @@ function DeskRoutes() {
         <Route path="waitlist" element={<MessagesDesk kind="waitlist" />} />
         <Route path="newsletter" element={<MessagesDesk kind="newsletter" />} />
         <Route path="academy" element={<MessagesDesk kind="academy" />} />
-        <Route path="masterclass" element={<MessagesDesk kind="masterclass" />} />
+        <Route path="masterclass" element={<MasterclassDesk />} />
+        <Route path="masterclass/:id" element={<MasterclassDesk />} />
       </Route>
     </Routes>
   );
