@@ -12,20 +12,6 @@ export const masterclass = {
     title: "Effective use of AI",
     lede: "Practical sessions on applying AI in your day-to-day activities: marketing, operations, product, education, finance, health, retail, and more.",
   },
-  blocks: [
-    {
-      title: "What you’ll get",
-      body: "Clear ways to use AI in day-to-day work — not hype. You’ll leave with ideas you can try in your own industry, and a sharper sense of where AI helps versus where people still lead.",
-    },
-    {
-      title: "Who it’s for",
-      body: "Founders, operators, marketers, educators, and teams who want practical AI habits — whether you’re just starting or already experimenting.",
-    },
-    {
-      title: "What’s next",
-      body: "Join the interest list. We’ll share details when the session is ready — nothing is locked in yet.",
-    },
-  ],
   form: {
     title: "Register your interest",
     intro: "Leave your details. We’ll only use them to update you about this masterclass.",
