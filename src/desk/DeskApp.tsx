@@ -374,7 +374,7 @@ function Shell() {
           </div>
         ) : null}
         <div className="min-h-0 flex-1 overflow-y-auto">
-          <main className="w-full px-6 py-6 lg:px-8">
+          <main className="w-full p-[30px]">
             <Outlet />
           </main>
         </div>

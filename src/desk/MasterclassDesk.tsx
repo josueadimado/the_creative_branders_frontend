@@ -173,7 +173,7 @@ function InterestList() {
   const topIndustry = byIndustry[0];
 
   return (
-    <section className="mx-auto max-w-5xl">
+    <section>
       {/* Page intro */}
       <div className="overflow-hidden rounded-[1.75rem] border border-mist bg-white">
         <div className="relative px-6 py-7 sm:px-8 sm:py-8">
@@ -397,7 +397,7 @@ function InterestDetail({ id }: { id: string }) {
   );
 
   return (
-    <section className="mx-auto max-w-5xl">
+    <section>
       <Link
         className="inline-flex items-center gap-1 text-sm text-slate transition-colors hover:text-navy"
         to="/desk/masterclass"
