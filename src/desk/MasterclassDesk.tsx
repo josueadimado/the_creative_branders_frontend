@@ -11,7 +11,9 @@ import {
   Sparkles,
   Trash2,
 } from "lucide-react";
+import { flagEmoji } from "../components/PhoneCodeField";
 import { masterclass } from "../content/masterclass";
+import { countryFromPhone } from "../data/countries";
 import { deskJson, when } from "./api";
 import { Notice, TextInput } from "./ui";
 
@@ -59,6 +61,11 @@ function preferredContact(row: Interest): { kind: "whatsapp" | "phone" | "email"
   if (row.phone) return { kind: "phone", text: row.phone };
   if (row.email) return { kind: "email", text: row.email };
   return { kind: "none", text: "No contact left" };
+}
+
+/** Country guessed from WhatsApp first, then phone — both carry the dial code. */
+function countryForInterest(row: Interest) {
+  return countryFromPhone(row.whatsapp) || countryFromPhone(row.phone);
 }
 
 function receivedLine(value: string): string {
@@ -279,6 +286,7 @@ function InterestList() {
             const industry = labelFor(industryLabel, row.industry);
             const experience = labelFor(experienceLabel, row.experience);
             const contact = preferredContact(row);
+            const country = countryForInterest(row);
             const ContactIcon =
               contact.kind === "whatsapp" ? MessageCircle : contact.kind === "phone" ? Phone : Mail;
 
@@ -301,6 +309,15 @@ function InterestList() {
                     </span>
 
                     <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate">
+                      {country ? (
+                        <>
+                          <span className="inline-flex items-center gap-1.5">
+                            <span aria-hidden="true">{flagEmoji(country.code)}</span>
+                            <span>{country.name}</span>
+                          </span>
+                          {row.role || industry || experience ? <span aria-hidden="true">·</span> : null}
+                        </>
+                      ) : null}
                       {row.role ? <span>{row.role}</span> : null}
                       {row.role && industry ? <span aria-hidden="true">·</span> : null}
                       {industry ? <span>{industry}</span> : null}
@@ -368,6 +385,7 @@ function InterestDetail({ id }: { id: string }) {
 
   const industry = labelFor(industryLabel, row.industry);
   const experience = labelFor(experienceLabel, row.experience);
+  const country = countryForInterest(row);
   const whatsapp = digits(row.whatsapp);
   const phone = digits(row.phone);
   const hasAttribution = Boolean(
@@ -437,6 +455,12 @@ function InterestDetail({ id }: { id: string }) {
           </div>
 
           <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-mist pt-5">
+            {country ? (
+              <Chip>
+                <span aria-hidden="true">{flagEmoji(country.code)}</span>
+                {country.name}
+              </Chip>
+            ) : null}
             {industry ? <Chip>{industry}</Chip> : null}
             {experience ? <Chip>{experience}</Chip> : null}
             <span className="text-sm text-slate">{receivedLine(row.created_at)}</span>
@@ -473,6 +497,10 @@ function InterestDetail({ id }: { id: string }) {
               <h2 className="font-display text-lg font-semibold text-navy">About their work</h2>
             </div>
             <dl className="mt-2">
+              <Fact
+                label="Country"
+                value={country ? `${flagEmoji(country.code)} ${country.name}` : undefined}
+              />
               <Fact label="Position" value={row.role} />
               <Fact label="Industry" value={industry} />
               <Fact label="AI experience" value={experience} />

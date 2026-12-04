@@ -227,3 +227,23 @@ export function countryByCode(code: string): CountryOption | undefined {
   return countries.find((country) => country.code === code);
 }
 
+/**
+ * Guess the country from a stored number like "+254 733…".
+ * Longer dial codes win (so 1242 beats 1). Shared codes such as +1 keep
+ * the first match in our list (United States before other +1 countries).
+ */
+export function countryFromPhone(phone?: string): CountryOption | undefined {
+  if (!phone) return undefined;
+  const digits = phone.replace(/\D/g, "");
+  if (!digits) return undefined;
+  let best: CountryOption | undefined;
+  let bestLen = 0;
+  for (const country of countries) {
+    if (digits.startsWith(country.dial) && country.dial.length > bestLen) {
+      best = country;
+      bestLen = country.dial.length;
+    }
+  }
+  return best;
+}
+
