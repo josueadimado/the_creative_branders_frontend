@@ -42,49 +42,72 @@ export default function Navbar() {
   // The open menu is drawn on the page body (not inside this bar). The bar uses a
   // frosted look (see-through navy + blur). That frost traps a nested fullscreen
   // menu and makes page text show through — so the menu must live outside it.
+  // Drawn on document.body so the frosted header cannot make it see-through.
+  // Close control lives inside this layer — the sticky bar sits under the portal.
   const mobileMenu =
     open && typeof document !== "undefined"
       ? createPortal(
           <nav
-            className="fixed inset-0 z-[60] flex flex-col bg-navy px-6 pb-12 pt-24 lg:hidden"
+            className="fixed inset-0 z-[60] flex flex-col bg-navy lg:hidden"
             aria-label={t("common:mobileNav")}
           >
-            <div className="flex flex-1 flex-col gap-8">
-              {links.map((link) =>
-                link.to.includes("#") ? (
-                  <LocaleLink
-                    key={link.to}
-                    to={link.to}
-                    onClick={() => setOpen(false)}
-                    className="type-display text-white"
-                  >
-                    {link.label}
-                  </LocaleLink>
-                ) : (
-                  <LocaleNavLink
-                    key={link.to}
-                    to={link.to}
-                    onClick={() => setOpen(false)}
-                    className={({ isActive }) => `type-display ${isActive ? "text-signal" : "text-white"}`}
-                  >
-                    {link.label}
-                  </LocaleNavLink>
-                ),
-              )}
+            <div className="flex items-center justify-between gap-4 border-b border-white/[0.06] px-6 py-4">
+              <LocaleLink to="/" className="inline-flex shrink-0" onClick={() => setOpen(false)}>
+                <Logo variant="dark" />
+              </LocaleLink>
+              <div className="flex items-center gap-3">
+                <LanguageSwitcher tone="dark" />
+                <button
+                  type="button"
+                  className="relative text-white"
+                  aria-label={t("common:closeMenu")}
+                  onClick={() => setOpen(false)}
+                >
+                  <span className="block h-px w-6 translate-y-[5px] rotate-45 bg-white" />
+                  <span className="mt-2 block h-px w-6 opacity-0 bg-white" />
+                  <span className="mt-2 block h-px w-6 -translate-y-[13px] -rotate-45 bg-white" />
+                </button>
+              </div>
             </div>
-            <LocaleLink
-              to="/contact"
-              onClick={() => {
-                setOpen(false);
-                track("start_project_click", { location: "navbar" });
-              }}
-              className="btn btn-primary"
-            >
-              {t("cta:project")}
-            </LocaleLink>
-            <LocaleLink to={homePath} className="sr-only">
-              home
-            </LocaleLink>
+
+            <div className="flex min-h-0 flex-1 flex-col px-6 pb-12 pt-10">
+              <div className="flex flex-1 flex-col gap-8">
+                {links.map((link) =>
+                  link.to.includes("#") ? (
+                    <LocaleLink
+                      key={link.to}
+                      to={link.to}
+                      onClick={() => setOpen(false)}
+                      className="type-display text-white"
+                    >
+                      {link.label}
+                    </LocaleLink>
+                  ) : (
+                    <LocaleNavLink
+                      key={link.to}
+                      to={link.to}
+                      onClick={() => setOpen(false)}
+                      className={({ isActive }) => `type-display ${isActive ? "text-signal" : "text-white"}`}
+                    >
+                      {link.label}
+                    </LocaleNavLink>
+                  ),
+                )}
+              </div>
+              <LocaleLink
+                to="/contact"
+                onClick={() => {
+                  setOpen(false);
+                  track("start_project_click", { location: "navbar" });
+                }}
+                className="btn btn-primary"
+              >
+                {t("cta:project")}
+              </LocaleLink>
+              <LocaleLink to={homePath} className="sr-only">
+                home
+              </LocaleLink>
+            </div>
           </nav>,
           document.body,
         )
@@ -92,11 +115,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header
-        className={`sticky top-0 border-b border-white/[0.06] ${
-          open ? "z-[70] bg-navy" : "z-40 bg-navy/80 backdrop-blur-2xl"
-        }`}
-      >
+      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-navy/80 backdrop-blur-2xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-6 py-4">
           <LocaleLink to="/" className="inline-flex shrink-0" onClick={() => setOpen(false)}>
             <Logo variant="dark" />
@@ -140,14 +159,14 @@ export default function Navbar() {
             <LanguageSwitcher tone="dark" />
             <button
               type="button"
-              className="relative z-50 text-white"
+              className="relative text-white"
               aria-expanded={open}
-              aria-label={open ? t("common:closeMenu") : t("common:openMenu")}
-              onClick={() => setOpen((value) => !value)}
+              aria-label={t("common:openMenu")}
+              onClick={() => setOpen(true)}
             >
-              <span className={`block h-px w-6 bg-white transition ${open ? "translate-y-[5px] rotate-45" : ""}`} />
-              <span className={`mt-2 block h-px w-6 bg-white transition ${open ? "opacity-0" : ""}`} />
-              <span className={`mt-2 block h-px w-6 bg-white transition ${open ? "-translate-y-[13px] -rotate-45" : ""}`} />
+              <span className="block h-px w-6 bg-white" />
+              <span className="mt-2 block h-px w-6 bg-white" />
+              <span className="mt-2 block h-px w-6 bg-white" />
             </button>
           </div>
         </div>
