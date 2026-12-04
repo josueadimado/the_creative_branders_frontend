@@ -239,7 +239,8 @@ function MasterclassForm() {
       </label>
 
       <label className="type-caption mt-5 block font-medium text-navy" htmlFor="mc-message">
-        What do you want to get from this? <span className="text-slate">(optional)</span>
+        What would you love to learn/gain from this masterclass{" "}
+        <span className="text-slate">(optional)</span>
         <textarea
           id="mc-message"
           rows={4}
