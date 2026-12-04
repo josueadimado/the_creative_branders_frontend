@@ -47,11 +47,10 @@ export default function Masterclass() {
 function MasterclassForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  // Phone and WhatsApp each keep their own country code (default Ghana +233).
-  const [phoneDial, setPhoneDial] = useState("GH");
-  const [phone, setPhone] = useState("");
-  const [whatsappDial, setWhatsappDial] = useState("GH");
-  const [whatsapp, setWhatsapp] = useState("");
+  // People pick phone or WhatsApp first, then we show one number field.
+  const [contactMethod, setContactMethod] = useState<"" | "phone" | "whatsapp">("");
+  const [dialCode, setDialCode] = useState("GH");
+  const [number, setNumber] = useState("");
   const [industry, setIndustry] = useState("");
   const [role, setRole] = useState("");
   const [experience, setExperience] = useState("");
@@ -60,6 +59,12 @@ function MasterclassForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [error, setError] = useState("");
   const bot = useBotGuard();
+
+  function chooseContactMethod(next: "phone" | "whatsapp") {
+    setContactMethod(next);
+    // Clear the number when they switch, so we never mix channels by accident.
+    setNumber("");
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -80,24 +85,23 @@ function MasterclassForm() {
       setError("Please enter your current work or position.");
       return;
     }
-    const phoneFull = phoneWithCode(phoneDial, phone);
-    const whatsappFull = phoneWithCode(whatsappDial, whatsapp);
-    if (!phoneFull) {
+    if (!contactMethod) {
       setStatus("error");
-      setError("Please enter your phone number.");
+      setError("Please choose Phone or WhatsApp.");
       return;
     }
-    if (!whatsappFull) {
+    const numberFull = phoneWithCode(dialCode, number);
+    if (!numberFull) {
       setStatus("error");
-      setError("Please enter your WhatsApp number.");
+      setError(contactMethod === "whatsapp" ? "Please enter your WhatsApp number." : "Please enter your phone number.");
       return;
     }
     try {
       await postMasterclassInterest({
         name,
         email,
-        phone: phoneFull,
-        whatsapp: whatsappFull,
+        phone: contactMethod === "phone" ? numberFull : "",
+        whatsapp: contactMethod === "whatsapp" ? numberFull : "",
         industry,
         role: role.trim(),
         experience: experience || undefined,
@@ -109,10 +113,9 @@ function MasterclassForm() {
       setStatus("success");
       setName("");
       setEmail("");
-      setPhoneDial("GH");
-      setPhone("");
-      setWhatsappDial("GH");
-      setWhatsapp("");
+      setContactMethod("");
+      setDialCode("GH");
+      setNumber("");
       setIndustry("");
       setRole("");
       setExperience("");
@@ -168,27 +171,53 @@ function MasterclassForm() {
         />
       </label>
 
-      <PhoneCodeField
-        label="Phone"
-        id="mc-phone"
-        name="mc-phone"
-        dialCode={phoneDial}
-        number={phone}
-        required
-        onDialCodeChange={setPhoneDial}
-        onNumberChange={setPhone}
-      />
+      <fieldset className="mt-5">
+        <legend className="type-caption font-medium text-navy">
+          Preferred contact
+          <span className="text-red-600" aria-hidden="true">
+            {" *"}
+          </span>
+        </legend>
+        <p className="mt-1 text-sm leading-6 text-slate">Choose Phone or WhatsApp — we’ll ask for that number only.</p>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          {(
+            [
+              { value: "phone", label: "Phone" },
+              { value: "whatsapp", label: "WhatsApp" },
+            ] as const
+          ).map((option) => (
+            <label
+              key={option.value}
+              className={`flex cursor-pointer items-center gap-3 border px-4 py-3.5 text-[17px] text-navy transition-colors ${
+                contactMethod === option.value ? "border-deep bg-white" : "border-mist bg-paper"
+              }`}
+            >
+              <input
+                type="radio"
+                name="mc-contact-method"
+                value={option.value}
+                checked={contactMethod === option.value}
+                onChange={() => chooseContactMethod(option.value)}
+                className="h-4 w-4 accent-deep"
+              />
+              {option.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
-      <PhoneCodeField
-        label="WhatsApp"
-        id="mc-whatsapp"
-        name="mc-whatsapp"
-        dialCode={whatsappDial}
-        number={whatsapp}
-        required
-        onDialCodeChange={setWhatsappDial}
-        onNumberChange={setWhatsapp}
-      />
+      {contactMethod ? (
+        <PhoneCodeField
+          label={contactMethod === "whatsapp" ? "WhatsApp" : "Phone"}
+          id="mc-contact-number"
+          name="mc-contact-number"
+          dialCode={dialCode}
+          number={number}
+          required
+          onDialCodeChange={setDialCode}
+          onNumberChange={setNumber}
+        />
+      ) : null}
 
       <label className="type-caption mt-5 block font-medium text-navy" htmlFor="mc-industry">
         Which industry best fits your profession
