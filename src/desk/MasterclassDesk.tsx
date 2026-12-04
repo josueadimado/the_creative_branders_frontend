@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ChevronLeft, Mail, Phone, Sparkles, Trash2 } from "lucide-react";
+import { ChevronLeft, Mail, MessageCircle, Phone, Sparkles, Trash2 } from "lucide-react";
 import { masterclass } from "../content/masterclass";
 import { deskJson, when } from "./api";
 import { DeskHeading, Notice, TextInput } from "./ui";
@@ -37,6 +37,13 @@ function digits(value?: string) {
   return (value || "").replace(/\D/g, "");
 }
 
+function initials(name: string) {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "?";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0] ?? ""}${parts[parts.length - 1]?.[0] ?? ""}`.toUpperCase();
+}
+
 function contactLine(row: Interest): string {
   if (row.whatsapp) return `WhatsApp ${row.whatsapp}`;
   if (row.phone) return `Phone ${row.phone}`;
@@ -49,15 +56,39 @@ function receivedLine(value: string): string {
   if (Number.isNaN(date.getTime())) return "";
   const time = date.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
   if (date.toDateString() === new Date().toDateString()) return `Registered today at ${time}`;
-  return when(value);
+  return `Registered ${when(value)}`;
 }
 
-function detailLine(label: string, value?: string) {
+function Chip({ children }: { children: ReactNode }) {
+  return (
+    <span className="inline-flex items-center rounded-full bg-tint px-3 py-1 text-sm font-medium text-deep">
+      {children}
+    </span>
+  );
+}
+
+function Fact({
+  label,
+  value,
+  href,
+}: {
+  label: string;
+  value?: string;
+  href?: string;
+}) {
   if (!value) return null;
   return (
-    <div className="border-b border-mist px-5 py-3 last:border-0">
-      <dt className="text-xs uppercase tracking-wide text-slate">{label}</dt>
-      <dd className="mt-1 break-words text-navy">{value}</dd>
+    <div className="grid gap-1 border-b border-mist/80 py-3.5 last:border-0 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-4">
+      <dt className="text-sm text-slate">{label}</dt>
+      <dd className="min-w-0 break-words text-sm font-medium text-navy">
+        {href ? (
+          <a className="text-deep hover:underline" href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noreferrer" : undefined}>
+            {value}
+          </a>
+        ) : (
+          value
+        )}
+      </dd>
     </div>
   );
 }
@@ -223,79 +254,142 @@ function InterestDetail({ id }: { id: string }) {
 
   const industry = labelFor(industryLabel, row.industry);
   const experience = labelFor(experienceLabel, row.experience);
-  const subtitle = [row.role, industry, experience].filter(Boolean).join(" · ");
   const whatsapp = digits(row.whatsapp);
   const phone = digits(row.phone);
+  const hasAttribution = Boolean(
+    row.utm_source ||
+      row.utm_medium ||
+      row.utm_campaign ||
+      row.utm_content ||
+      row.landing_page ||
+      row.referrer,
+  );
 
   return (
-    <section>
-      <Link className="inline-flex items-center gap-1 text-sm text-slate hover:text-navy" to="/desk/masterclass">
+    <section className="mx-auto max-w-5xl">
+      <Link className="inline-flex items-center gap-1 text-sm text-slate transition-colors hover:text-navy" to="/desk/masterclass">
         <ChevronLeft size={16} aria-hidden="true" />
-        AI Masterclass
+        Back to interest list
       </Link>
 
-      <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="font-display text-3xl font-semibold tracking-tight text-navy">{row.name}</h1>
-          {subtitle ? <p className="mt-1 text-sm text-slate">{subtitle}</p> : null}
-          <p className="mt-1 text-sm text-slate">{receivedLine(row.created_at)}</p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {row.email ? (
-            <a className="btn btn-inverse rounded-full" href={`mailto:${row.email}`}>
-              <Mail size={16} aria-hidden="true" />
-              Email
-            </a>
-          ) : null}
-          {whatsapp ? (
-            <a
-              className="btn rounded-full border border-mist bg-white text-navy"
-              href={`https://wa.me/${whatsapp}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              WhatsApp
-            </a>
-          ) : null}
-          {phone && phone !== whatsapp ? (
-            <a className="btn rounded-full border border-mist bg-white text-navy" href={`tel:${phone}`}>
-              <Phone size={16} aria-hidden="true" />
-              Call
-            </a>
-          ) : null}
+      {/* Profile header — gradient band + overlapping avatar, like a contact profile */}
+      <div className="mt-4 overflow-hidden rounded-[1.75rem] border border-mist bg-white">
+        <div
+          className="h-24 bg-[linear-gradient(135deg,#0E1E2B_0%,#1F6E8C_52%,#4AA3C6_100%)] sm:h-28"
+          aria-hidden="true"
+        />
+        <div className="px-5 pb-6 sm:px-8 sm:pb-8">
+          <div className="-mt-10 flex flex-col gap-5 sm:-mt-12 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex min-w-0 items-end gap-4">
+              <span className="grid h-20 w-20 shrink-0 place-items-center rounded-3xl border-4 border-white bg-tint font-display text-2xl font-semibold text-deep shadow-[0_10px_28px_rgba(14,30,43,0.14)] sm:h-24 sm:w-24 sm:text-3xl">
+                {initials(row.name)}
+              </span>
+              <div className="min-w-0 pb-0.5 pt-12 sm:pt-14">
+                <p className="text-sm font-medium text-deep">AI Masterclass interest</p>
+                <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
+                  {row.name}
+                </h1>
+                {row.role ? <p className="mt-1 text-base text-slate">{row.role}</p> : null}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2 sm:pb-1">
+              {row.email ? (
+                <a className="btn btn-inverse rounded-full" href={`mailto:${row.email}`}>
+                  <Mail size={16} aria-hidden="true" />
+                  Email
+                </a>
+              ) : null}
+              {whatsapp ? (
+                <a
+                  className="btn rounded-full border border-mist bg-white text-navy"
+                  href={`https://wa.me/${whatsapp}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <MessageCircle size={16} aria-hidden="true" />
+                  WhatsApp
+                </a>
+              ) : null}
+              {phone && phone !== whatsapp ? (
+                <a className="btn rounded-full border border-mist bg-white text-navy" href={`tel:${phone}`}>
+                  <Phone size={16} aria-hidden="true" />
+                  Call
+                </a>
+              ) : null}
+            </div>
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-mist pt-5">
+            {industry ? <Chip>{industry}</Chip> : null}
+            {experience ? <Chip>{experience}</Chip> : null}
+            <span className="text-sm text-slate">{receivedLine(row.created_at)}</span>
+          </div>
         </div>
       </div>
 
-      <div className="mt-6 grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_18rem]">
-        <section className="rounded-2xl border border-mist bg-white p-5 sm:p-6">
-          <h2 className="font-semibold text-navy">What they want to learn</h2>
+      <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(17rem,0.85fr)]">
+        {/* Featured message */}
+        <section className="rounded-[1.5rem] border border-mist bg-white p-6 sm:p-8">
+          <div className="flex items-center gap-3">
+            <span className="grid h-10 w-10 place-items-center rounded-2xl bg-tint text-deep">
+              <Sparkles size={18} aria-hidden="true" />
+            </span>
+            <div>
+              <h2 className="font-display text-lg font-semibold text-navy">What they want to learn</h2>
+              <p className="text-sm text-slate">From their registration form</p>
+            </div>
+          </div>
           {row.message ? (
-            <p className="mt-4 whitespace-pre-wrap leading-relaxed text-navy">{row.message}</p>
+            <blockquote className="mt-6 border-l-[3px] border-deep/40 bg-paper/70 px-5 py-4 text-[17px] leading-relaxed text-navy">
+              <p className="whitespace-pre-wrap">{row.message}</p>
+            </blockquote>
           ) : (
-            <p className="mt-4 text-sm text-slate">No note was left with this registration.</p>
+            <p className="mt-6 text-sm text-slate">No note was left with this registration.</p>
           )}
         </section>
 
-        <dl className="rounded-2xl border border-mist bg-white">
-          <div className="border-b border-mist px-5 py-3 font-semibold text-navy">Details</div>
-          {detailLine("Email", row.email || undefined)}
-          {detailLine("Phone", row.phone)}
-          {detailLine("WhatsApp", row.whatsapp)}
-          {detailLine("Industry", industry)}
-          {detailLine("Current work / position", row.role)}
-          {detailLine("AI experience", experience)}
-          {detailLine("Source", row.utm_source)}
-          {detailLine("Medium", row.utm_medium)}
-          {detailLine("Campaign", row.utm_campaign)}
-          {detailLine("Content", row.utm_content)}
-          {detailLine("Landing page", row.landing_page)}
-          {detailLine("Referrer", row.referrer)}
-          {detailLine("Agreed to privacy", row.consent_at ? when(row.consent_at) : undefined)}
-        </dl>
+        {/* Details column */}
+        <div className="grid gap-5">
+          <section className="rounded-[1.5rem] border border-mist bg-white px-5 py-2 sm:px-6">
+            <h2 className="border-b border-mist py-4 font-display text-lg font-semibold text-navy">How to reach them</h2>
+            <dl>
+              <Fact label="Email" value={row.email || undefined} href={row.email ? `mailto:${row.email}` : undefined} />
+              <Fact label="Phone" value={row.phone} href={phone ? `tel:${phone}` : undefined} />
+              <Fact
+                label="WhatsApp"
+                value={row.whatsapp}
+                href={whatsapp ? `https://wa.me/${whatsapp}` : undefined}
+              />
+              <Fact label="Industry" value={industry} />
+              <Fact label="Position" value={row.role} />
+              <Fact label="AI experience" value={experience} />
+              <Fact label="Privacy" value={row.consent_at ? when(row.consent_at) : undefined} />
+            </dl>
+          </section>
+
+          {hasAttribution ? (
+            <section className="rounded-[1.5rem] border border-mist bg-white px-5 py-2 sm:px-6">
+              <h2 className="border-b border-mist py-4 font-display text-lg font-semibold text-navy">How they found you</h2>
+              <dl>
+                <Fact label="Source" value={row.utm_source} />
+                <Fact label="Medium" value={row.utm_medium} />
+                <Fact label="Campaign" value={row.utm_campaign} />
+                <Fact label="Content" value={row.utm_content} />
+                <Fact label="Landing page" value={row.landing_page} />
+                <Fact label="Referrer" value={row.referrer} />
+              </dl>
+            </section>
+          ) : null}
+        </div>
       </div>
 
-      <div className="mt-6 flex justify-end">
-        <button type="button" className="inline-flex items-center gap-2 text-sm text-red-800" onClick={remove}>
+      <div className="mt-8 flex justify-end border-t border-mist pt-5">
+        <button
+          type="button"
+          className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm text-red-800 transition-colors hover:bg-red-50"
+          onClick={remove}
+        >
           <Trash2 size={16} aria-hidden="true" />
           Remove from list
         </button>
