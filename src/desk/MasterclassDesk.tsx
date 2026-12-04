@@ -194,9 +194,6 @@ function InterestList() {
               <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
                 AI Masterclass
               </h1>
-              <p className="mt-2 text-sm leading-6 text-slate sm:text-base">
-                People who want a seat when the session is ready. Open anyone to read what they hope to learn and reach them in one click.
-              </p>
             </div>
             <a
               className="btn rounded-full border border-mist bg-white text-navy"
