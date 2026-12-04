@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Check, ChevronDown, Globe, Search, X } from "lucide-react";
 import { countries, countryByCode, type CountryOption } from "../data/countries";
 
@@ -28,7 +29,7 @@ type Props = {
 };
 
 /**
- * Phone or WhatsApp input with a searchable country calling-code popup.
+ * Phone or WhatsApp input with a searchable country calling-code modal.
  * Lists every country in the shared world list (flag + dial code + name).
  */
 export default function PhoneCodeField({
@@ -44,9 +45,9 @@ export default function PhoneCodeField({
   const calling = countryByCode(dialCode);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const rootRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const listId = useId();
+  const titleId = useId();
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase().replace(/^\+/, "");
@@ -60,37 +61,127 @@ export default function PhoneCodeField({
     });
   }, [query]);
 
+  function close() {
+    setOpen(false);
+    setQuery("");
+  }
+
   useEffect(() => {
     if (!open) return;
-    searchRef.current?.focus();
-    function onPointer(event: MouseEvent) {
-      if (!rootRef.current?.contains(event.target as Node)) {
-        setOpen(false);
-        setQuery("");
-      }
-    }
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    // Wait a tick so the modal is in the DOM before focusing search.
+    const handle = window.setTimeout(() => searchRef.current?.focus(), 0);
+
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setOpen(false);
-        setQuery("");
-      }
+      if (event.key === "Escape") close();
     }
-    document.addEventListener("mousedown", onPointer);
     document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener("mousedown", onPointer);
+      window.clearTimeout(handle);
+      document.body.style.overflow = previous;
       document.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
   function pick(item: CountryOption) {
     onDialCodeChange(item.code);
-    setOpen(false);
-    setQuery("");
+    close();
   }
 
+  const modal =
+    open && typeof document !== "undefined"
+      ? createPortal(
+          <div className="fixed inset-0 z-[80] flex items-end justify-center p-4 sm:items-center">
+            {/* Dimmed backdrop — tap outside to close */}
+            <button
+              type="button"
+              aria-label="Close country picker"
+              className="absolute inset-0 bg-navy/45 backdrop-blur-[2px]"
+              onClick={close}
+            />
+
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={titleId}
+              className="relative z-10 flex max-h-[min(36rem,88vh)] w-full max-w-md flex-col overflow-hidden rounded-[1.5rem] border border-mist bg-white shadow-[0_24px_60px_rgba(14,30,43,0.22)]"
+            >
+              <div className="flex shrink-0 items-center justify-between gap-3 border-b border-mist px-5 py-4">
+                <div>
+                  <p id={titleId} className="font-display text-xl font-semibold text-navy">
+                    Choose country
+                  </p>
+                  <p className="mt-0.5 text-sm font-normal text-slate">Pick the dial code for your number</p>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Close"
+                  className="rounded-xl border border-mist p-2 text-slate transition-colors hover:bg-paper hover:text-navy"
+                  onClick={close}
+                >
+                  <X size={18} aria-hidden="true" />
+                </button>
+              </div>
+
+              <div className="shrink-0 border-b border-mist p-4">
+                <label className="relative block">
+                  <Search
+                    size={16}
+                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate"
+                    aria-hidden="true"
+                  />
+                  <input
+                    ref={searchRef}
+                    type="search"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder="Search country or code"
+                    {...noSuggest}
+                    className="w-full rounded-xl border border-mist bg-paper py-3 pl-10 pr-3 text-[15px] font-normal text-navy outline-none placeholder:text-slate/70 focus:border-deep focus:bg-white"
+                  />
+                </label>
+              </div>
+
+              <ul id={listId} role="listbox" className="min-h-0 flex-1 overflow-y-auto py-2">
+                {filtered.length === 0 ? (
+                  <li className="px-5 py-12 text-center text-sm font-normal text-slate">
+                    No countries match that search.
+                  </li>
+                ) : (
+                  filtered.map((item) => {
+                    const selected = item.code === dialCode;
+                    return (
+                      <li key={item.code} role="option" aria-selected={selected}>
+                        <button
+                          type="button"
+                          onClick={() => pick(item)}
+                          className={`flex w-full items-center gap-3 px-5 py-3 text-left transition-colors hover:bg-tint/70 ${
+                            selected ? "bg-tint" : ""
+                          }`}
+                        >
+                          <span className="text-xl leading-none" aria-hidden="true">
+                            {flagEmoji(item.code)}
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate text-[15px] font-medium text-navy">{item.name}</span>
+                            <span className="block text-sm tabular-nums text-slate">+{item.dial}</span>
+                          </span>
+                          {selected ? <Check size={18} className="shrink-0 text-deep" aria-hidden="true" /> : null}
+                        </button>
+                      </li>
+                    );
+                  })
+                )}
+              </ul>
+            </div>
+          </div>,
+          document.body,
+        )
+      : null;
+
   return (
-    <div className="type-caption mt-5 block font-medium text-navy" ref={rootRef}>
+    <div className="type-caption mt-5 block font-medium text-navy">
       <label htmlFor={id}>
         {label}
         {required ? (
@@ -101,14 +192,13 @@ export default function PhoneCodeField({
       </label>
 
       {/* One box so the flag/code and the number feel like a single field. */}
-      <div className="relative mt-2 flex border border-mist bg-paper focus-within:border-deep">
+      <div className="mt-2 flex border border-mist bg-paper focus-within:border-deep">
         <button
           type="button"
           aria-label={calling ? `Country code ${calling.name} +${calling.dial}` : "Choose country calling code"}
-          aria-haspopup="listbox"
+          aria-haspopup="dialog"
           aria-expanded={open}
-          aria-controls={listId}
-          onClick={() => setOpen((value) => !value)}
+          onClick={() => setOpen(true)}
           className="flex shrink-0 items-center gap-1.5 border-r border-mist px-3 py-3.5 text-left transition-colors hover:bg-white"
         >
           {calling ? (
@@ -121,7 +211,7 @@ export default function PhoneCodeField({
           ) : (
             <Globe className="size-4 text-slate" aria-hidden="true" />
           )}
-          <ChevronDown className={`size-3.5 shrink-0 text-slate transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+          <ChevronDown className="size-3.5 shrink-0 text-slate" aria-hidden="true" />
         </button>
 
         <input
@@ -136,79 +226,9 @@ export default function PhoneCodeField({
           onChange={(event) => onNumberChange(event.target.value)}
           className="min-w-0 flex-1 bg-transparent px-3 py-3.5 text-[17px] font-normal text-navy outline-none"
         />
-
-        {open ? (
-          <div
-            className="absolute left-0 top-[calc(100%+0.5rem)] z-50 w-[min(22rem,calc(100vw-2.5rem))] overflow-hidden rounded-2xl border border-mist bg-white shadow-[0_16px_40px_rgba(14,30,43,0.14)]"
-            role="dialog"
-            aria-label="Choose country calling code"
-          >
-            <div className="flex items-center justify-between gap-2 border-b border-mist px-4 py-3">
-              <p className="font-display text-base font-semibold text-navy">Choose country</p>
-              <button
-                type="button"
-                aria-label="Close"
-                className="rounded-lg p-1 text-slate hover:bg-paper hover:text-navy"
-                onClick={() => {
-                  setOpen(false);
-                  setQuery("");
-                }}
-              >
-                <X size={18} aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="border-b border-mist p-3">
-              <label className="relative block">
-                <Search
-                  size={16}
-                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate"
-                  aria-hidden="true"
-                />
-                <input
-                  ref={searchRef}
-                  type="search"
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Search country or code"
-                  {...noSuggest}
-                  className="w-full rounded-xl border border-mist bg-paper py-2.5 pl-9 pr-3 text-sm font-normal text-navy outline-none placeholder:text-slate/70 focus:border-deep focus:bg-white"
-                />
-              </label>
-            </div>
-
-            <ul id={listId} role="listbox" className="max-h-72 overflow-y-auto py-1">
-              {filtered.length === 0 ? (
-                <li className="px-4 py-8 text-center text-sm font-normal text-slate">No countries match that search.</li>
-              ) : (
-                filtered.map((item) => {
-                  const selected = item.code === dialCode;
-                  return (
-                    <li key={item.code} role="option" aria-selected={selected}>
-                      <button
-                        type="button"
-                        onClick={() => pick(item)}
-                        className={`flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-tint/70 ${
-                          selected ? "bg-tint" : ""
-                        }`}
-                      >
-                        <span className="text-lg leading-none" aria-hidden="true">
-                          {flagEmoji(item.code)}
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-medium text-navy">{item.name}</span>
-                          <span className="block text-xs tabular-nums text-slate">+{item.dial}</span>
-                        </span>
-                        {selected ? <Check size={16} className="shrink-0 text-deep" aria-hidden="true" /> : null}
-                      </button>
-                    </li>
-                  );
-                })
-              )}
-            </ul>
-          </div>
-        ) : null}
       </div>
+
+      {modal}
     </div>
   );
 }
