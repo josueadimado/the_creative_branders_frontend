@@ -23,7 +23,7 @@ export default function Masterclass() {
       <TextHero kicker={masterclass.hero.kicker} title={masterclass.hero.title} lede={masterclass.hero.lede} />
 
       <section className="bg-paper py-28 sm:py-36">
-        <div className="mx-auto max-w-xl px-6">
+        <div className="mx-auto max-w-3xl px-6">
           <MasterclassForm />
         </div>
       </section>
