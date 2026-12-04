@@ -4,13 +4,13 @@ export const masterclass = {
   seo: {
     title: "AI Masterclass",
     description:
-      "Register your interest for a practical masterclass on the effective use of AI across industries and domains. We’ll share details when the session is ready.",
+      "Register your interest for practical sessions on applying AI in day-to-day work across industries and domains. We’ll share details when they’re ready.",
     path: "/ai-masterclass",
   },
   hero: {
     kicker: "AI Masterclass",
     title: "Effective use of AI",
-    lede: "A practical session on applying AI in real work — marketing, operations, product, education, and more. Register your interest and we’ll update you when it’s ready.",
+    lede: "Practical sessions on applying AI in your day-to-day activities: marketing, operations, product, education, finance, health, retail, and more.",
   },
   blocks: [
     {
