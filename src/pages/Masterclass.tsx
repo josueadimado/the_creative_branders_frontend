@@ -186,7 +186,7 @@ function MasterclassForm() {
       />
 
       <label className="type-caption mt-5 block font-medium text-navy" htmlFor="mc-industry">
-        Industry
+        Which industry best fits your profession
         <select
           id="mc-industry"
           required
