@@ -252,20 +252,6 @@ function InterestList() {
 
       {error ? <Notice kind="bad">{error}</Notice> : null}
 
-      {ready && rows.length > 0 && byIndustry.length > 1 ? (
-        <div className="mb-4 flex flex-wrap gap-2">
-          {byIndustry.slice(0, 6).map(([name, count]) => (
-            <span
-              key={name}
-              className="inline-flex items-center gap-1.5 rounded-full border border-mist bg-white px-3 py-1 text-sm text-slate"
-            >
-              <span className="font-medium text-navy">{name}</span>
-              <span className="tabular-nums text-slate">{count}</span>
-            </span>
-          ))}
-        </div>
-      ) : null}
-
       {ready && rows.length === 0 ? (
         <div className="rounded-[1.75rem] border border-dashed border-mist bg-white px-6 py-20 text-center">
           <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-tint text-deep">
