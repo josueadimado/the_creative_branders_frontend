@@ -152,7 +152,10 @@ function MasterclassForm() {
       <p className="mt-3 text-sm leading-6 text-slate">{masterclass.form.intro}</p>
 
       <label className="type-caption mt-8 block font-medium text-navy" htmlFor="mc-name">
-        Name
+        Full name
+        <span className="text-red-600" aria-hidden="true">
+          {" *"}
+        </span>
         <input
           id="mc-name"
           required
